@@ -1,0 +1,25 @@
+[project]
+name = "webdoc-editor"
+version = "1.0.0"
+description = "Browser-based collaborative document editor with concurrent-editing engine (Python implementation of data model, operations, CRDT/OT merge, encryption, virtualization)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [{name = "WebDoc Team"}]
+dependencies = [
+    "cryptography>=41.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "mypy>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
